@@ -43,7 +43,7 @@ Pilot findings and corrections:
 
 Pilot status (generic): one consumer adapter now emits `wellmanifest.portal/menu/v1` (with `vms.stale/ageSeconds`), exposes `wellmanifest.portal/control/v1` with explicit grant/confirmation/scope/details, and projects `wellmanifest.portal/report/v1` with `conformance` deviations. Recorded deviations: legacy read/control aliases remain for compatibility; the adapter requires the capability grant although the schema marks it optional; request and decision share one schema. These are candidates for the next standard revision.
 
-Pilot correction applied: the request schema now requires the capability grant and no longer carries decision fields; decisions use `wellmanifest.portal/control-decision/v1`. The consumer adapter already denies without a grant and returns a decision-like object. A second consumer still reads the compatibility menu alias; alias removal is deferred until that consumer moves to the standard menu path.
+Pilot correction applied: the request schema now requires the capability grant and no longer carries decision fields; decisions use `wellmanifest.portal/control-decision/v1`. The consumer adapter already denies without a grant and returns a decision-like object. The second consumer now reads the standard menu path with a compatibility fallback; the served widget asset was updated. Both pilot consumers therefore use standard contracts. Legacy aliases remain deprecated for external clients and can be removed in the next major standard revision.
 
 <!-- docs:section validation -->
 ## Weryfikacja
