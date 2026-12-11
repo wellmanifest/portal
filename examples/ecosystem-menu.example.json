@@ -25,5 +25,10 @@
       "href": "https://app.example.com",
       "icon": "P"
     }
-  ]
+  ],
+  "csp": {
+    "scriptSource": "self",
+    "styleNonce": true,
+    "requiresSameOrigin": true
+  }
 }

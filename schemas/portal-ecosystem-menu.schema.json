@@ -96,6 +96,25 @@
           }
         }
       }
+    },
+    "csp": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "scriptSource": {
+          "enum": [
+            "self",
+            "nonce",
+            "cdn"
+          ]
+        },
+        "styleNonce": {
+          "type": "boolean"
+        },
+        "requiresSameOrigin": {
+          "type": "boolean"
+        }
+      }
     }
   }
 }

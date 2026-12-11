@@ -25,7 +25,7 @@ Define a standard for the cross-platform ecosystem navigation used by related si
 <!-- docs:section details -->
 ## Zakres i rozwiązanie
 
-The document `wellmanifest.portal/ecosystem-menu/v1` describes an ordered item list (`label`, `href`, optional `icon`/`iconPath`, `current`) and preferences: `orientation` (`top|left|auto`), `labels` (`visible|hidden|auto`), `persistence` (`localStorage|url|none`), `responsive` and `accessibility`.
+The document `wellmanifest.portal/ecosystem-menu/v1` describes an ordered item list (`label`, `href`, optional `icon`/`iconPath`, `current`) and preferences: `orientation` (`top|left|auto`), `labels` (`visible|hidden|auto`), `persistence` (`localStorage|url|none`), `responsive`, `accessibility` and `csp` (`scriptSource self|nonce|cdn`, `styleNonce`, `requiresSameOrigin`).
 
 Presentation rules: icons are SVG and inherit `currentColor`; when labels are hidden the accessible name remains on `aria-label` and `title`; orientation switches between a top bar and a left rail; `auto` uses the responsive breakpoint; the choice is stored per user and propagated to cross-domain menu links as `?eco=left&labels=0`; `iconPath` is a validated SVG path and is rendered with `currentColor`; reduced-motion users get no animation; keyboard focus is visible.
 
