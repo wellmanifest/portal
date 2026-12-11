@@ -1,0 +1,51 @@
+---
+{
+  "schema": "wellmanifest.docs/document/v2",
+  "id": "portal-pilot",
+  "kind": "information",
+  "version": 1,
+  "title": "Portal standard pilot and adoption sequence",
+  "status": "accepted",
+  "owner": "wellmanifest/portal",
+  "scope": "repository",
+  "updated": "2026-12-11",
+  "source_revision": "d35fdf8635f696b9c55fd284557d32f9a46c3716",
+  "priority": "P1",
+  "evidence": ["schemas/", "docs/standard/POLICY.md", "errors/"]
+}
+---
+
+# Portal standard pilot and adoption sequence
+
+<!-- docs:section summary -->
+## Cel i wynik
+
+Pilot the standard against real portal components, in order, and correct the standard where mapping exposes missing fields. The pilot keeps the standard free of deployment data.
+
+<!-- docs:section details -->
+## Zakres i rozwiązanie
+
+Adoption order:
+1. Declare a policy document and validate it against `schemas/portal-policy.schema.json`.
+2. Implement read-only observation and the menu payload (`wellmanifest.portal/menu/v1`, CORS read-only, no secrets).
+3. Wrap every control surface in the standard request (`wellmanifest.portal/control/v1`): target, action, `confirmation:"explicit"`, capability grant; return a decision and receipt.
+4. Emit events/errors through `wellmanifest/logs`; map local codes to the `PORTAL-*` catalog.
+5. Project observations, proposals, grants, executions and receipts into `wellmanifest.portal/report/v1` and compose with `wellmanifest/report`.
+6. Run conformance in the consumer repository; report deviations in the report's `conformance` object.
+
+Pilot findings and corrections:
+- Unit/cron control needs a **scope** (`user|system`); added as an optional target field.
+- Cron add/update needs **details** (line/index); added as an optional request field.
+- Menu VMs need **stale/ageSeconds** to represent cached observation honestly; added.
+- Report needs a **conformance** object for pilot deviations; added.
+- Existing UI payloads must be wrapped: a bare `{id, action}` or `{unit, action}` is not a standard control request.
+
+<!-- docs:section validation -->
+## Weryfikacja
+
+All schemas and examples validate as JSON; `wellman check` passes; the pilot sequence is exercised by consumer adapters (next step), not by this repository.
+
+<!-- docs:section risks -->
+## Ryzyka i następny krok
+
+The standard remains backward-compatible with earlier drafts by keeping new fields optional. Next: implement the first consumer adapter, record deviations in `conformance`, then tighten optional fields only if all pilots comply.

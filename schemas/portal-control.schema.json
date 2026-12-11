@@ -4,23 +4,67 @@
   "title": "Wellmanifest portal control request",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema", "target", "action", "confirmation"],
+  "required": [
+    "schema",
+    "target",
+    "action",
+    "confirmation"
+  ],
   "properties": {
-    "schema": {"const": "wellmanifest.portal/control/v1"},
+    "schema": {
+      "const": "wellmanifest.portal/control/v1"
+    },
     "target": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["kind", "id"],
+      "required": [
+        "kind",
+        "id"
+      ],
       "properties": {
-        "kind": {"enum": ["vm", "unit", "cron"]},
-        "id": {"type": "string", "minLength": 1}
+        "kind": {
+          "enum": [
+            "vm",
+            "unit",
+            "cron"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope": {
+          "enum": [
+            "user",
+            "system"
+          ]
+        }
       }
     },
-    "action": {"type": "string", "minLength": 1},
-    "confirmation": {"const": "explicit"},
-    "grant": {"const": "capability://portal/control/v1"},
-    "decision": {"enum": ["allow", "deny"]},
-    "reason": {"type": "string"},
-    "receipt": {"type": "string"}
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confirmation": {
+      "const": "explicit"
+    },
+    "grant": {
+      "const": "capability://portal/control/v1"
+    },
+    "decision": {
+      "enum": [
+        "allow",
+        "deny"
+      ]
+    },
+    "reason": {
+      "type": "string"
+    },
+    "receipt": {
+      "type": "string"
+    },
+    "details": {
+      "type": "object"
+    }
   }
 }
