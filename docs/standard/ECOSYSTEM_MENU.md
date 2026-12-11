@@ -29,6 +29,8 @@ The document `wellmanifest.portal/ecosystem-menu/v1` describes an ordered item l
 
 Presentation rules: icons are SVG and inherit `currentColor`; when labels are hidden the accessible name remains on `aria-label` and `title`; orientation switches between a top bar and a left rail; `auto` uses the responsive breakpoint; the choice is stored per user and propagated to cross-domain menu links as `?eco=left&labels=0`; `iconPath` is a validated SVG path and is rendered with `currentColor`; reduced-motion users get no animation; keyboard focus is visible.
 
+CSP: a strict host may allow only nonce-bound styles; the injected menu stylesheet reuses the page nonce, or the host allows the same-origin asset. Do not require `unsafe-inline` for the menu.
+
 Embedding: one script enhances an existing ecosystem `<nav>` by adding icons, labels and two controls (orientation, labels). The implementation must not rewrite links or invent destinations; the item list is the source of truth. Current page is marked with `aria-current="page"`.
 
 <!-- docs:section validation -->
