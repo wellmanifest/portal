@@ -3,7 +3,7 @@
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "wellmanifest.portal",
   "name": "Wellmanifest portal domain DSL",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "status": "experimental",
   "purpose": "Describe portal discovery, read-only menu embedding, observation and explicitly granted control across heterogeneous local services",
   "domain": "portal",
@@ -68,6 +68,16 @@
       "path": "schemas/portal-control-decision.schema.json",
       "role": "normative-source",
       "digest": "sha256:2b5b1d32e783d2cbcefbff20047ec36a60d45c03b0dde0223b0708f91738c814"
+    },
+    {
+      "path": "schemas/portal-ecosystem-menu.schema.json",
+      "role": "normative-source",
+      "digest": "sha256:4b13c7f2ac0943a25e310963f46570857916c11a6a3868dcc9903e7984091ff0"
+    },
+    {
+      "path": "docs/standard/ECOSYSTEM_MENU.md",
+      "role": "documentation",
+      "digest": "sha256:3ac7ec008cd658e1a716cae26adabf12f028fd35ea286bf4ad172e345ffb5777"
     }
   ],
   "operations": [
@@ -118,6 +128,13 @@
       "kind": "query",
       "effects": [
         "report"
+      ]
+    },
+    {
+      "uri": "proc://portal/ecosystem/menu/v1",
+      "kind": "query",
+      "effects": [
+        "present"
       ]
     }
   ],

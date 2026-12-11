@@ -1,0 +1,12 @@
+{
+  "schema": "wellmanifest.portal/ecosystem-menu/v1",
+  "orientation": "auto",
+  "labels": "visible",
+  "persistence": "localStorage",
+  "responsive": {"breakpointPx": 760, "mobileOrientation": "top"},
+  "accessibility": {"ariaLabels": true, "keyboard": true, "reducedMotion": true},
+  "items": [
+    {"label": "Brand", "href": "https://example.com", "icon": "B", "current": true},
+    {"label": "Platform", "href": "https://app.example.com", "icon": "P"}
+  ]
+}
