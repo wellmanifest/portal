@@ -1,0 +1,22 @@
+{
+  "schema": "wellmanifest.portal/policy/v1",
+  "id": "portal.example",
+  "version": "0.1.0",
+  "purpose": "Describe portal observation, read-only menu embedding and granted control",
+  "observation": {
+    "sources": ["proc", "http", "registry"],
+    "intervalSeconds": 30,
+    "menu": {"readOnly": true, "cors": "read-only", "payloadSchema": "wellmanifest.portal/menu/v1"}
+  },
+  "embedding": {"assetSource": "hub", "noSecrets": true, "csp": {"scriptSrc": true, "connectSrc": true}},
+  "control": {
+    "defaultAction": "deny",
+    "confirmation": "explicit",
+    "scopes": ["loopback", "token"],
+    "grantCapability": "capability://portal/control/v1",
+    "allowUnits": [],
+    "cron": {"userCrontab": true, "managedFile": "/etc/cron.d/portal-managed"}
+  },
+  "reporting": {"standard": "wellmanifest/report", "required": ["observations", "proposals", "grants", "executions", "receipts"]},
+  "forbid": ["implicit_control", "secrets_in_menu", "cross_origin_control", "control_without_receipt"]
+}

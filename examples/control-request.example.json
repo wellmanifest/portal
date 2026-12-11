@@ -1,0 +1,7 @@
+{
+  "schema": "wellmanifest.portal/control/v1",
+  "target": {"kind": "unit", "id": "example.service"},
+  "action": "restart",
+  "confirmation": "explicit",
+  "grant": "capability://portal/control/v1"
+}

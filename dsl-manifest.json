@@ -1,0 +1,120 @@
+{
+  "$schema": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+  "schema": "wellmanifest.dsl/manifest/v1",
+  "id": "wellmanifest.portal",
+  "name": "Wellmanifest portal domain DSL",
+  "version": "0.1.0",
+  "status": "experimental",
+  "purpose": "Describe portal discovery, read-only menu embedding, observation and explicitly granted control across heterogeneous local services",
+  "domain": "portal",
+  "owners": [
+    {
+      "kind": "repository",
+      "id": "github:wellmanifest/portal",
+      "responsibilities": [
+        "semantics",
+        "validation",
+        "compatibility"
+      ]
+    }
+  ],
+  "source": {
+    "repository": "https://github.com/wellmanifest/portal",
+    "path": "schemas/portal-policy.schema.json",
+    "declaredVersion": "1",
+    "canonical": "json-ast",
+    "mediaType": "application/schema+json",
+    "selectors": []
+  },
+  "ownedPaths": [
+    "dsl-manifest.json",
+    "schemas/**",
+    "examples/**",
+    "docs/**",
+    "errors/**"
+  ],
+  "artifacts": [
+    {
+      "path": "schemas/portal-policy.schema.json",
+      "role": "normative-source",
+      "digest": "sha256:47a5ebcdedf58363ecae2f604f67abe76ac50eac7be3a078b6fccf749892d092"
+    },
+    {
+      "path": "schemas/portal-menu.schema.json",
+      "role": "normative-source",
+      "digest": "sha256:ab84db3a9c24e273a31e3bec91d0ea105c4670a71106cc231771e4d501683cea"
+    },
+    {
+      "path": "schemas/portal-control.schema.json",
+      "role": "normative-source",
+      "digest": "sha256:f73bd054b7c5d96bd0795c2a05572cef9fe5a7f581ee5cb946ac920848ff9114"
+    },
+    {
+      "path": "schemas/portal-report.schema.json",
+      "role": "normative-source",
+      "digest": "sha256:c48317ea1677d3ceaaab1376edacc5820fddd3081d3f7a016aff680ace977cad"
+    },
+    {
+      "path": "docs/standard/POLICY.md",
+      "role": "documentation",
+      "digest": "sha256:9895dd1d60803822c1580cd1dfea0e9d604866c3b644c72e129a183eda57b516"
+    }
+  ],
+  "operations": [
+    {
+      "uri": "proc://portal/discover/v1",
+      "kind": "query",
+      "effects": [
+        "observe"
+      ]
+    },
+    {
+      "uri": "proc://portal/menu/get/v1",
+      "kind": "query",
+      "effects": [
+        "observe"
+      ]
+    },
+    {
+      "uri": "proc://portal/observe/v1",
+      "kind": "query",
+      "effects": [
+        "observe"
+      ]
+    },
+    {
+      "uri": "proc://portal/control/request/v1",
+      "kind": "command",
+      "effects": [
+        "execute"
+      ]
+    },
+    {
+      "uri": "proc://portal/control/decision/v1",
+      "kind": "query",
+      "effects": [
+        "decide"
+      ]
+    },
+    {
+      "uri": "proc://portal/embed/snippet/v1",
+      "kind": "query",
+      "effects": [
+        "present"
+      ]
+    },
+    {
+      "uri": "proc://portal/report/project/v1",
+      "kind": "query",
+      "effects": [
+        "report"
+      ]
+    }
+  ],
+  "forbid": [
+    "implicit_control",
+    "secrets_in_menu",
+    "cross_origin_control",
+    "control_without_receipt"
+  ]
+}

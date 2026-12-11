@@ -1,5 +1,7 @@
 # AGENTS — wellmanifest/portal
 
-- Governance: Wellmanifest; run `wellman check` before delivery.
-- Docs: `docs/README.md`; adopted wellmanifest.docs revision `68b1dedf00b88649ad6fff9e309554d5ee5478d2`.
-- This repository is information/domain guidance; it ships no runtime.
+- This is a standard/domain pack, not an implementation report.
+- Run `wellman check` before delivery.
+- Keep documents free of project-specific hosts, ports, IPs, statuses and release links.
+- Normative sources: `dsl-manifest.json` and `schemas/`.
+- Docs follow wellmanifest.docs v2; errors follow wellmanifest/logs; reports project to wellmanifest/report.

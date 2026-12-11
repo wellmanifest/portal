@@ -1,0 +1,7 @@
+{
+  "schema": "wellmanifest.portal/menu/v1",
+  "generatedAt": "2026-01-01T00:00:00Z",
+  "health": {"load": 1.0},
+  "portals": [{"name": "Example UI", "kind": "ui", "urls": [{"label": "loopback", "url": "http://127.0.0.1:8080/"}]}],
+  "vms": {"count": 0, "pressure": "low", "error": null}
+}

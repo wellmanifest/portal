@@ -4,6 +4,10 @@
   "contractSha256": "72e16ac823359879e01722e1e3e7017f50524c8cdf54e8eaec9d8802bc804e36",
   "errorsDirectory": "runbooks",
   "diagnosticCodes": [
-    "PORTAL-GUIDE-001"
+    "PORTAL-SCHEMA-001",
+    "PORTAL-CONTROL-001",
+    "PORTAL-EMBED-001",
+    "PORTAL-OBSERVE-001",
+    "PORTAL-REPORT-001"
   ]
 }

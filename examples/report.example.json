@@ -1,0 +1,7 @@
+{
+  "schema": "wellmanifest.portal/report/v1",
+  "reportId": "portal-example-001",
+  "scope": "repository",
+  "generatedAt": "2026-01-01T00:00:00Z",
+  "observations": [], "proposals": [], "grants": [], "executions": [], "receipts": []
+}

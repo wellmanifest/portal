@@ -1,10 +1,12 @@
 # wellmanifest/portal
 
-Guidance for portal solutions: which component to use for discovery, menus, VMs,
-host control, APIs and embedding in existing applications.
+Standard domain pack for portals: discovery, read-only menu embedding, observation
+and explicitly granted control across heterogeneous local services.
 
-- [Solutions and decision matrix](docs/INFORMATION/PORTAL_SOLUTIONS.md)
-- [Documentation index](docs/README.md)
+- Formal DSL: [`dsl-manifest.json`](dsl-manifest.json), [`schemas/`](schemas/)
+- Standard: [`docs/standard/POLICY.md`](docs/standard/POLICY.md)
+- Documentation index: [`docs/README.md`](docs/README.md)
+- Errors: [`errors/README.md`](errors/README.md)
 
-Related implementations: [semcod/portalhub](https://github.com/semcod/portalhub)
-and [semcod/portalmenu](https://github.com/semcod/portalmenu).
+This repository defines semantics and contracts only. It ships no runtime and
+contains no deployment-specific hosts, ports, addresses or status data.
