@@ -40,6 +40,9 @@ Pilot findings and corrections:
 - Report needs a **conformance** object for pilot deviations; added.
 - Existing UI payloads must be wrapped: a bare `{id, action}` or `{unit, action}` is not a standard control request.
 
+
+Pilot status (generic): one consumer adapter now emits `wellmanifest.portal/menu/v1` (with `vms.stale/ageSeconds`), exposes `wellmanifest.portal/control/v1` with explicit grant/confirmation/scope/details, and projects `wellmanifest.portal/report/v1` with `conformance` deviations. Recorded deviations: legacy read/control aliases remain for compatibility; the adapter requires the capability grant although the schema marks it optional; request and decision share one schema. These are candidates for the next standard revision.
+
 <!-- docs:section validation -->
 ## Weryfikacja
 
