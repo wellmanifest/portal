@@ -3,10 +3,27 @@
   "orientation": "auto",
   "labels": "visible",
   "persistence": "localStorage",
-  "responsive": {"breakpointPx": 760, "mobileOrientation": "top"},
-  "accessibility": {"ariaLabels": true, "keyboard": true, "reducedMotion": true},
+  "responsive": {
+    "breakpointPx": 760,
+    "mobileOrientation": "top"
+  },
+  "accessibility": {
+    "ariaLabels": true,
+    "keyboard": true,
+    "reducedMotion": true
+  },
   "items": [
-    {"label": "Brand", "href": "https://example.com", "icon": "B", "current": true},
-    {"label": "Platform", "href": "https://app.example.com", "icon": "P"}
+    {
+      "label": "Brand",
+      "href": "https://example.com",
+      "icon": "B",
+      "current": true,
+      "iconPath": "M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"
+    },
+    {
+      "label": "Platform",
+      "href": "https://app.example.com",
+      "icon": "P"
+    }
   ]
 }

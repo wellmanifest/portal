@@ -25,9 +25,9 @@ Define a standard for the cross-platform ecosystem navigation used by related si
 <!-- docs:section details -->
 ## Zakres i rozwiązanie
 
-The document `wellmanifest.portal/ecosystem-menu/v1` describes an ordered item list (`label`, `href`, optional `icon`, `current`) and preferences: `orientation` (`top|left|auto`), `labels` (`visible|hidden|auto`), `persistence` (`localStorage|url|none`), `responsive` and `accessibility`.
+The document `wellmanifest.portal/ecosystem-menu/v1` describes an ordered item list (`label`, `href`, optional `icon`/`iconPath`, `current`) and preferences: `orientation` (`top|left|auto`), `labels` (`visible|hidden|auto`), `persistence` (`localStorage|url|none`), `responsive` and `accessibility`.
 
-Presentation rules: icons are SVG and inherit `currentColor`; when labels are hidden the accessible name remains on `aria-label` and `title`; orientation switches between a top bar and a left rail; `auto` uses the responsive breakpoint; the choice is stored per user (or in the URL) and exposed as a control; reduced-motion users get no animation; keyboard focus is visible.
+Presentation rules: icons are SVG and inherit `currentColor`; when labels are hidden the accessible name remains on `aria-label` and `title`; orientation switches between a top bar and a left rail; `auto` uses the responsive breakpoint; the choice is stored per user and propagated to cross-domain menu links as `?eco=left&labels=0`; `iconPath` is a validated SVG path and is rendered with `currentColor`; reduced-motion users get no animation; keyboard focus is visible.
 
 Embedding: one script enhances an existing ecosystem `<nav>` by adding icons, labels and two controls (orientation, labels). The implementation must not rewrite links or invent destinations; the item list is the source of truth. Current page is marked with `aria-current="page"`.
 
