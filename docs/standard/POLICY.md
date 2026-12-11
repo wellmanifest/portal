@@ -33,11 +33,11 @@ DSL operations (stable URIs):
 - `proc://portal/embed/snippet/v1` — presentation only.
 - `proc://portal/report/project/v1` — report projection.
 
-Normative documents: `schemas/portal-policy.schema.json`, `schemas/portal-menu.schema.json`, `schemas/portal-control.schema.json`, `schemas/portal-report.schema.json`; examples validate against them.
+Normative documents: `schemas/portal-policy.schema.json`, `schemas/portal-menu.schema.json`, `schemas/portal-control.schema.json` (request, grant required), `schemas/portal-control-decision.schema.json`, `schemas/portal-report.schema.json`; examples validate against them.
 
 Menu: `wellmanifest.portal/menu/v1` contains generated time, aggregate health, portals (`name`, `kind` ui/api/control, `urls` loopback/lan/tailscale/tls) and an optional VMs summary with `stale`/`ageSeconds`. It carries no secrets and no control actions. `observation.menu.readOnly` MUST be true; CORS is `none` or `read-only`. Embedding is one script/element in the target layout with CSP allowing the asset origin (`script-src`) and observation origin (`connect-src`). API-only services consume the payload and do not embed a widget.
 
-Control: default `deny`; request includes target (`vm|unit|cron`) with optional `scope` (`user|system`) for units/cron, optional `details` (line/index) for cron edits, action, `confirmation:"explicit"`, and `capability://portal/control/v1`; scopes are `loopback` and/or `token`. Actions are limited to advertised VM capabilities or an explicit unit allowlist. Cron edits are limited to the user crontab and one managed file; every write keeps a backup. Every execution emits a receipt.
+Control: default `deny`; the request requires `grant=capability://portal/control/v1`; it includes target (`vm|unit|cron`) with optional `scope` (`user|system`) for units/cron, optional `details` (line/index) for cron edits, action, `confirmation:"explicit"`, and `capability://portal/control/v1`; scopes are `loopback` and/or `token`. Actions are limited to advertised VM capabilities or an explicit unit allowlist. Cron edits are limited to the user crontab and one managed file; every write keeps a backup. A decision document (`wellmanifest.portal/control-decision/v1`) carries allow/deny, reason, code and receipt. Every execution emits a receipt.
 
 Logs: event types `portal.observed|proposed|granted|executed|receipt|denied`; diagnostic codes `PORTAL-SCHEMA-001`, `PORTAL-CONTROL-001`, `PORTAL-EMBED-001`, `PORTAL-OBSERVE-001`, `PORTAL-REPORT-001` with one runbook each under `errors/`, following `wellmanifest.logs/contract/v0.5`.
 

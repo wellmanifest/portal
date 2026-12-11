@@ -1,0 +1,7 @@
+{
+  "schema": "wellmanifest.portal/control-decision/v1",
+  "decision": "deny",
+  "reason": "confirmation must be explicit",
+  "code": "PORTAL-CONTROL-001",
+  "receipt": null
+}

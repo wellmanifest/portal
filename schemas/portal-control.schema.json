@@ -8,7 +8,8 @@
     "schema",
     "target",
     "action",
-    "confirmation"
+    "confirmation",
+    "grant"
   ],
   "properties": {
     "schema": {
@@ -50,18 +51,6 @@
     },
     "grant": {
       "const": "capability://portal/control/v1"
-    },
-    "decision": {
-      "enum": [
-        "allow",
-        "deny"
-      ]
-    },
-    "reason": {
-      "type": "string"
-    },
-    "receipt": {
-      "type": "string"
     },
     "details": {
       "type": "object"

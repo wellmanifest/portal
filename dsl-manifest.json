@@ -58,6 +58,16 @@
       "path": "docs/standard/POLICY.md",
       "role": "documentation",
       "digest": "sha256:9895dd1d60803822c1580cd1dfea0e9d604866c3b644c72e129a183eda57b516"
+    },
+    {
+      "path": "schemas/portal-control.schema.json",
+      "role": "normative-source",
+      "digest": "sha256:31880b7bb6f8c91e44513fe52c8f5243a725869865540cd6374058a299e4e6bf"
+    },
+    {
+      "path": "schemas/portal-control-decision.schema.json",
+      "role": "normative-source",
+      "digest": "sha256:2b5b1d32e783d2cbcefbff20047ec36a60d45c03b0dde0223b0708f91738c814"
     }
   ],
   "operations": [
