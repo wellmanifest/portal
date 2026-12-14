@@ -1,0 +1,74 @@
+{
+  "authority": "catalog_only_no_execution_grant",
+  "entries": [
+    {
+      "content_sha256": "sha256:f3ce55fa8a3412330c3de4910969fa830a86510df9dc6ea4b2cf45ca48c5f34d",
+      "effects": [
+        "read"
+      ],
+      "id": "PORTAL-CONTROL-001",
+      "scheme": "poa-process",
+      "source_id": "ERROR_CODES",
+      "source_kind": "poa-process",
+      "source_path": "errors/catalog.v1.json",
+      "uri": "poa-process://PORTAL-CONTROL-001"
+    },
+    {
+      "content_sha256": "sha256:f3ce55fa8a3412330c3de4910969fa830a86510df9dc6ea4b2cf45ca48c5f34d",
+      "effects": [
+        "read"
+      ],
+      "id": "PORTAL-EMBED-001",
+      "scheme": "poa-process",
+      "source_id": "ERROR_CODES",
+      "source_kind": "poa-process",
+      "source_path": "errors/catalog.v1.json",
+      "uri": "poa-process://PORTAL-EMBED-001"
+    },
+    {
+      "content_sha256": "sha256:f3ce55fa8a3412330c3de4910969fa830a86510df9dc6ea4b2cf45ca48c5f34d",
+      "effects": [
+        "read"
+      ],
+      "id": "PORTAL-OBSERVE-001",
+      "scheme": "poa-process",
+      "source_id": "ERROR_CODES",
+      "source_kind": "poa-process",
+      "source_path": "errors/catalog.v1.json",
+      "uri": "poa-process://PORTAL-OBSERVE-001"
+    },
+    {
+      "content_sha256": "sha256:f3ce55fa8a3412330c3de4910969fa830a86510df9dc6ea4b2cf45ca48c5f34d",
+      "effects": [
+        "read"
+      ],
+      "id": "PORTAL-REPORT-001",
+      "scheme": "poa-process",
+      "source_id": "ERROR_CODES",
+      "source_kind": "poa-process",
+      "source_path": "errors/catalog.v1.json",
+      "uri": "poa-process://PORTAL-REPORT-001"
+    },
+    {
+      "content_sha256": "sha256:f3ce55fa8a3412330c3de4910969fa830a86510df9dc6ea4b2cf45ca48c5f34d",
+      "effects": [
+        "read"
+      ],
+      "id": "PORTAL-SCHEMA-001",
+      "scheme": "poa-process",
+      "source_id": "ERROR_CODES",
+      "source_kind": "poa-process",
+      "source_path": "errors/catalog.v1.json",
+      "uri": "poa-process://PORTAL-SCHEMA-001"
+    }
+  ],
+  "entry_count": 5,
+  "generated_by": "wellmanifest-registry/0.1.0",
+  "grants_execution_authority": false,
+  "projection_id": "ERROR_CATALOG_V1",
+  "schema": "wellmanifest.registry/projection/v1",
+  "source_dsl": "errors/catalog.registry.policy",
+  "spec_sha256": "sha256:bba8f19a7d8346e5370b9d17fa5e313c613382014d6cbd3e1fe20a0b5294f3dd",
+  "target_schema": "wellmanifest.poa/registry/v1",
+  "ttl": null
+}

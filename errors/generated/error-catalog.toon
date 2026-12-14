@@ -1,0 +1,7 @@
+# wellmanifest.registry/toon@1 projection=ERROR_CATALOG_V1 schema=wellmanifest.poa/registry/v1
+entries[5]{id,uri,source_kind,effects}:
+  PORTAL-CONTROL-001,poa-process://PORTAL-CONTROL-001,poa-process,read
+  PORTAL-EMBED-001,poa-process://PORTAL-EMBED-001,poa-process,read
+  PORTAL-OBSERVE-001,poa-process://PORTAL-OBSERVE-001,poa-process,read
+  PORTAL-REPORT-001,poa-process://PORTAL-REPORT-001,poa-process,read
+  PORTAL-SCHEMA-001,poa-process://PORTAL-SCHEMA-001,poa-process,read
