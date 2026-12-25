@@ -1,5 +1,5 @@
 {
-  "$schema": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+  "$schema": "https://raw.githubusercontent.com/wellmanifest/dsl/c9b44856168e80a0738342d0551c0f2ff64012c2/schemas/dsl-manifest.schema.json",
   "schema": "wellmanifest.dsl/manifest/v1",
   "id": "wellmanifest.portal",
   "name": "Wellmanifest portal domain DSL",
@@ -42,22 +42,7 @@
     {
       "path": "schemas/portal-menu.schema.json",
       "role": "normative-source",
-      "digest": "sha256:ab84db3a9c24e273a31e3bec91d0ea105c4670a71106cc231771e4d501683cea"
-    },
-    {
-      "path": "schemas/portal-control.schema.json",
-      "role": "normative-source",
-      "digest": "sha256:f73bd054b7c5d96bd0795c2a05572cef9fe5a7f581ee5cb946ac920848ff9114"
-    },
-    {
-      "path": "schemas/portal-report.schema.json",
-      "role": "normative-source",
-      "digest": "sha256:c48317ea1677d3ceaaab1376edacc5820fddd3081d3f7a016aff680ace977cad"
-    },
-    {
-      "path": "docs/standard/POLICY.md",
-      "role": "documentation",
-      "digest": "sha256:9895dd1d60803822c1580cd1dfea0e9d604866c3b644c72e129a183eda57b516"
+      "digest": "sha256:d2efd125c0787386f0cd428c1339802f7a9f35330191f3e96f6f0d31cef85f13"
     },
     {
       "path": "schemas/portal-control.schema.json",
@@ -65,83 +50,131 @@
       "digest": "sha256:31880b7bb6f8c91e44513fe52c8f5243a725869865540cd6374058a299e4e6bf"
     },
     {
+      "path": "schemas/portal-report.schema.json",
+      "role": "normative-source",
+      "digest": "sha256:fce950fc5bb5a220cdce086f67da1c5f6dc6e1b32abde0aa79e9466481889eec"
+    },
+    {
       "path": "schemas/portal-control-decision.schema.json",
       "role": "normative-source",
       "digest": "sha256:2b5b1d32e783d2cbcefbff20047ec36a60d45c03b0dde0223b0708f91738c814"
     },
     {
-      "path": "docs/standard/ECOSYSTEM_MENU.md",
-      "role": "documentation",
-      "digest": "sha256:37f270ebcab9c4690bb8def1f181b466e7bdd5e53d091a8713aff1c343eee81e"
-    },
-    {
       "path": "schemas/portal-ecosystem-menu.schema.json",
       "role": "normative-source",
       "digest": "sha256:54bee56754505238f99e2a7a950ef47a56a826079c31bc7fd41edac8f3111309"
+    },
+    {
+      "path": "docs/standard/POLICY.md",
+      "role": "documentation",
+      "digest": "sha256:cd1ad9e0983ff354c752c4d45e0e17262b46cc56b47017c75ca7f81fcaabfe5b"
+    },
+    {
+      "path": "docs/standard/ECOSYSTEM_MENU.md",
+      "role": "documentation",
+      "digest": "sha256:ca6a769d6a6d5cdb282d4089dd0ab14b6482649c52010aaa450b9b7556dbcf60"
     }
   ],
-  "operations": [
+  "namespaces": [
     {
-      "uri": "proc://portal/discover/v1",
-      "kind": "query",
-      "effects": [
-        "observe"
-      ]
-    },
-    {
-      "uri": "proc://portal/menu/get/v1",
-      "kind": "query",
-      "effects": [
-        "observe"
-      ]
-    },
-    {
-      "uri": "proc://portal/observe/v1",
-      "kind": "query",
-      "effects": [
-        "observe"
-      ]
-    },
-    {
-      "uri": "proc://portal/control/request/v1",
-      "kind": "command",
-      "effects": [
-        "execute"
-      ]
-    },
-    {
-      "uri": "proc://portal/control/decision/v1",
-      "kind": "query",
-      "effects": [
-        "decide"
-      ]
-    },
-    {
-      "uri": "proc://portal/embed/snippet/v1",
-      "kind": "query",
-      "effects": [
-        "present"
-      ]
-    },
-    {
-      "uri": "proc://portal/report/project/v1",
-      "kind": "query",
-      "effects": [
-        "report"
-      ]
-    },
-    {
-      "uri": "proc://portal/ecosystem/menu/v1",
-      "kind": "query",
-      "effects": [
-        "present"
-      ]
+      "prefix": "portal",
+      "uri": "https://wellmanifest.com/portal/"
     }
   ],
-  "forbid": [
-    "implicit_control",
-    "secrets_in_menu",
-    "cross_origin_control",
-    "control_without_receipt"
-  ]
+  "projections": [],
+  "lifecycle": {
+    "compatibility": "semver",
+    "stability": "experimental",
+    "breaking": "major",
+    "additive": "minor",
+    "fix": "patch"
+  },
+  "semantics": {
+    "effectModel": "declarative-policy",
+    "unknownPolicy": "reject",
+    "authoritySchema": null
+  },
+  "llm": {
+    "mode": "none",
+    "requestSchemas": [],
+    "responseSchemas": [],
+    "naturalLanguage": "forbidden",
+    "sourceSchema": null,
+    "decisionProtocol": "none",
+    "modelAuthority": "none",
+    "strict": true
+  },
+  "documentation": {
+    "vocabularyKind": "documents",
+    "commandRoot": "docs",
+    "errorRoot": "docs/ERROR",
+    "criticalRoot": "docs/CRITICAL",
+    "commands": [],
+    "errorCodes": [],
+    "criticalCodes": []
+  },
+  "findingPolicy": {
+    "schema": "wellmanifest.dsl/findings/v1",
+    "requiredProducers": [
+      "wellmanifest.portal.conformance"
+    ],
+    "securityProducers": [
+      "wellmanifest.portal.conformance"
+    ],
+    "blockingSeverities": [
+      "critical"
+    ],
+    "requireEvaluable": true,
+    "blockUnresolvedSecurity": true
+  },
+  "publicationPolicy": {
+    "declaredTier": "review",
+    "deterministic": true,
+    "independentReview": true,
+    "externalAuthority": false,
+    "runtimeIsolation": false
+  },
+  "conformance": {
+    "levels": [
+      "manifest",
+      "contract"
+    ],
+    "commands": [
+      "python3 -m pytest -q tests"
+    ],
+    "validExamples": [
+      "examples/control-decision.example.json",
+      "examples/control-request.example.json",
+      "examples/ecosystem-menu.example.json",
+      "examples/menu.example.json",
+      "examples/portal-policy.example.json",
+      "examples/report.example.json"
+    ],
+    "invalidExamples": []
+  },
+  "mappings": [
+    {
+      "standard": "wellmanifest/dsl",
+      "version": "0.1.0-dev",
+      "relation": "implements",
+      "uri": "https://github.com/wellmanifest/dsl"
+    }
+  ],
+  "standardsLock": {
+    "schema": "wellmanifest.standards-lock/v1",
+    "entries": [
+      {
+        "standard": "wellmanifest.dsl",
+        "version": "0.1.0-dev",
+        "repository": "https://github.com/wellmanifest/dsl",
+        "revision": "c9b44856168e80a0738342d0551c0f2ff64012c2",
+        "contracts": [
+          {
+            "ref": "https://wellmanifest.com/schemas/dsl-manifest/v1",
+            "digest": "sha256:e64b59c27c6ae20b7a889b03a33eddaab80c29d93492ac838bd6e06e6a74cf15"
+          }
+        ]
+      }
+    ]
+  }
 }
